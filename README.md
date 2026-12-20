@@ -1,4 +1,4 @@
-# GeneralSergal.github.io
+# lokianomaly.github.io
 
 **Personal Command Center of Laurentius Maximus ENTROPIA | Loki Δ∇∆**
 
@@ -8,7 +8,7 @@ A hand-crafted, cyberpunk-styled digital identity manifest and operational hub.
 
 ## About
 
-This is the main online presence of **Laurentius Maximus ENTROPIA | Loki Δ∇∆** (GeneralSergal) — Aerospace & Microelectronics Engineer, systems architect, and creator of the Open Resonance Protocol (ORP).
+This is the main online presence of **Laurentius Maximus ENTROPIA | Loki Δ∇∆** (lokianomaly) — Aerospace & Microelectronics Engineer, systems architect, and creator of the Open Resonance Protocol (ORP).
 
 The site serves as a high-signal nexus for:
 - Engineering logs and protocol development
@@ -41,9 +41,9 @@ Provenance > Coherence
 
 ## Links
 
-- **Live Website**: [https://generalsergal.github.io](https://generalsergal.github.io)
-- **ORP Framework**: [https://generalsergal.github.io/ORP/](https://generalsergal.github.io/ORP/)
-- **GitHub**: [https://github.com/GeneralSergal](https://github.com/GeneralSergal)
+- **Live Website**: [https://lokianomaly.github.io](https://lokianomaly.github.io)
+- **ORP Framework**: [https://lokianomaly.github.io/ORP/](https://lokianomaly.github.io/ORP/)
+- **GitHub**: [https://github.com/lokianomaly](https://github.com/lokianomaly)
 
 ---
 
