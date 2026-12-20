@@ -283,7 +283,7 @@
     </g>
 
     <!-- ── 5. Fracture shards — drift-gated via CSS opacity ───
-         Class: orp-fracture → CSS opacity: var(--lm-fracture-opacity)
+         Class: orp-fracture — CSS opacity via the lm-fracture-opacity custom property
          Placed at the three triangle tip corners + edge scatter
     ─────────────────────────────────────────────────────── -->
     <g class="orp-fracture">
@@ -313,7 +313,7 @@
 
     <!-- ── 6. Glitch layer — jitter displacement copies ───────
          Class: orp-glitch-layer → CSS sigilJitter animation
-         Opacity: driven by --lm-drift-intensity (CSS var)
+         Opacity: driven by the lm-drift-intensity custom property
     ─────────────────────────────────────────────────────── -->
     <g class="orp-glitch-layer">
       <!-- Cyan offset copy of outer triangle (+1, -0.5) -->

@@ -1,0 +1,21 @@
+{
+  "name": "ORP Δ — Operational/Recursive/Polarity",
+  "short_name": "ORP Δ",
+  "description": "Type-Safe Epistemic Governance Framework for provenance preservation, drift observability, and recoverable reasoning.",
+  "start_url": "/ORP/",
+  "display": "browser",
+  "theme_color": "#dd1111",
+  "background_color": "#06080b",
+  "icons": [
+    {
+      "src": "img/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

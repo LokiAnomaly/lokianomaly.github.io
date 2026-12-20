@@ -35,6 +35,7 @@
   ];
 
   var _listeners = {};
+  var _initialized = false;
 
   // ── Internal helpers ────────────────────────────────────
 
@@ -319,6 +320,8 @@
      * @param {Object} opts — { continuous: bool, intervalMs: number }
      */
     init: function (opts) {
+      if (_initialized) return;
+      _initialized = true;
       opts = opts || {};
 
       console.log('[SyncVerifier] Initializing...');

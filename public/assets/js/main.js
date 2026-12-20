@@ -19,47 +19,15 @@
                scroll); added observer.unobserve() after first reveal to
                free observer bookkeeping for elements that won't re-hide.
 
-   PATCH LOG (v3.1.0 — Logo-mark Stability + SHS Coupling):
-     LOGO-1  — initLogoMark(): static SVG injection into .logo-mark
-               elements. Fetches icons.svg ONCE; appends the full
-               document (including root <defs>) into a hidden host div
-               at the top of <body> so url(#orp-*) filter IDs resolve
-               correctly in all browsers (Firefox/Safari shadow-DOM
-               scoping fix). Then injects <svg><use href="#orp-logo-mark">
-               into each .logo-mark container. No Math.random() ID
-               rewriting — static IDs are globally unique via orp- prefix.
-     LOGO-2  — _logoHoverBind(): hover + click class toggles on .logo
-               anchor trigger .logo-mark--active and .logo-mark--pulse
-               on the SVG wrapper for CSS-driven interaction sequences.
-               Click fires a one-shot .logo-mark--clicked class that
-               self-removes after the animation duration.
-     LOGO-3  — _logoSHSBridge(): listens to the same orp-settings-update
-               event bus as entropia-sigil.js. Applies shs-* classes to
-               .logo-mark[data-shs-live] elements so the logo reflects
-               the current System Health State without polling.
-               Falls back to MutationObserver on #cc-tab-shs pill for
-               pages where ORP_SYNC is absent.
-     LOGO-4  — initLogoMark() is idempotent: skips containers that
-               already contain an <svg> child (hot-reload / PJAX safe).
-
-   PATCH LOG (v3.2.0 — Firefox file:// + strict-CSP Fix):
-     LOGO-5  — Three-tier sprite loading strategy replaces the single
-               fetch() call that failed silently in Firefox on file://
-               (CORS security block) and under strict CSPs:
-               Tier 1: If <div id="orp-icon-host"> or #orp-logo-mark
-                       already exists in the document (inline embed
-                       pattern), skip all network loading entirely.
-               Tier 2: XMLHttpRequest with overrideMimeType("image/svg+xml")
-                       — succeeds on file:// in Firefox where fetch() is
-                       blocked. xhr.status === 0 is treated as success for
-                       file:// protocol.
-               Tier 3: fetch() fallback for environments where XHR fails.
-               All three tiers feed the same Step 3 + 4 injection path.
-     LOGO-6  — _loadSVGText() helper encapsulates XHR->fetch waterfall,
-               returns a Promise<string> of raw SVG text.
-     LOGO-7  — _injectLogoUses() extracted as a pure DOM function so
-               Tier 1 (inline path) can call it without touching the
-               network loader.
+  PATCH LOG (v3.3.0 — Simplistic inline logo):
+    LOGO-1  — initLogoMark(): keeps the inline 3-triangle SVG in each
+              page's HTML as-is. The previous version wiped .logo-mark
+              and injected the full #orp-logo-mark sigil from
+              icons.svg, which broke the header logo. No fetch, no
+              DOM replacement, no icons.svg dependency.
+    LOGO-2  — _logoHoverBind(): hover + click class toggles on .logo.
+    LOGO-3  — _logoSHSBridge(): SHS state -> shs-* classes on
+              .logo-mark[data-shs-live] elements.
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -263,177 +231,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ════════════════════════════════════════════════════════════
-     PATCH LOGO-1 / LOGO-2 / LOGO-3 / LOGO-4
-     initLogoMark — Static SVG injection + interactivity + SHS
+     LOGO-1 / LOGO-2 / LOGO-3
+     initLogoMark — inline logo interactivity + SHS (no injection)
      ════════════════════════════════════════════════════════════
 
      HOW IT WORKS:
-       1. Fetch assets/icons.svg once (plain text).
-       2. Parse it into a DocumentFragment via DOMParser.
-       3. Append the parsed <svg> (which contains the root <defs>
-          with all orp-* filter IDs) into a hidden host div at the
-          top of <body>. This puts orp-* IDs into the main document
-          scope so url(#orp-*) lookups resolve in all browsers.
-       4. For each .logo-mark container, inject a sized <svg>
-          with a <use href="#orp-logo-mark"> — no ID rewriting,
-          no Math.random(), no innerHTML string surgery.
-       5. Bind hover/click on the parent .logo anchor.
-       6. Wire SHS state to logo shs-* classes.
+       1. The header logo is the simple inline 3-triangle SVG in each
+          page's HTML — rendered as-is, never replaced.
+       2. Bind hover/click on the parent .logo anchor.
+       3. Wire SHS state to logo shs-* classes.
 
      WHY THIS IS STABLE:
-       • Shadow-DOM filter scoping bug: filters inside a <symbol>
-         are processed in the symbol's scope. By hoisting defs to
-         the root document svg (step 3) we guarantee the filter IDs
-         are always in document scope, not shadow scope.
-       • No per-frame DOM writes — the SVG is injected once and
-         then CSS drives all animation.
-       • Idempotent: containers that already have an <svg> child
-         are skipped so hot-reload / PJAX won't double-inject.
-  ──────────────────────────────────────────────────────────── */
+       • No network load and no DOM replacement: the mark works on
+         file:// and under strict CSPs by construction.
+       • Idempotent: safe to call repeatedly; only classes are set.
 
-  /* ── LOGO-1: Static SVG injection ──────────────────────── */
-  /*
-     PATCH v3.2.0 — FIREFOX / file:// FIX:
+  /* ── LOGO-1: Inline logo (no injection) ────────────────── */
 
-     ROOT CAUSE: fetch() is blocked by Firefox on file:// (CORS/security
-     policy) and by strict CSPs on http(s)://. When fetch() throws, the
-     old code returned early — leaving every .logo-mark blank.
-
-     STRATEGY (three-tier, in priority order):
-       Tier 1 — Inline host already present in DOM (fastest, zero network):
-         If the HTML page embeds <div id="orp-icon-host"> with the full
-         sprite (recommended pattern for production), skip fetch entirely.
-         The symbols are already in document scope; just inject <use> refs.
-
-       Tier 2 — XMLHttpRequest (works on file:// in Firefox):
-         XHR with overrideMimeType("image/svg+xml") succeeds on file://
-         where fetch() is blocked. Used as primary network loader.
-
-       Tier 3 — fetch() (HTTP/HTTPS, modern CSP-friendly environments):
-         Falls back to fetch if XHR somehow fails (unusual).
-
-     In all tiers, once the sprite SVG is in document scope the
-     container injection and interactivity wiring are identical.
-
-     PATCH LOG:
-       v3.1.1 — Removed skip guard; always clear+re-inject containers.
-       v3.2.0 — Added Tier 1 inline-host detection; replaced fetch with
-                XHR primary + fetch fallback to fix file:// in Firefox.
-  */
-
-  /* Helper: load SVG text cross-browser (XHR → fetch) */
-  function _loadSVGText(url) {
-    return new Promise((resolve, reject) => {
-      /* --- Tier 2: XHR (survives file:// in Firefox) --- */
-      try {
-        const xhr = new XMLHttpRequest();
-        xhr.open("GET", url, true);
-        /* overrideMimeType prevents Firefox from rejecting SVG as
-           "not well-formed XML" when served without a Content-Type */
-        if (xhr.overrideMimeType) xhr.overrideMimeType("image/svg+xml");
-        xhr.onload = () => {
-          if (xhr.status === 0 /* file:// */ || (xhr.status >= 200 && xhr.status < 300)) {
-            resolve(xhr.responseText);
-          } else {
-            reject(new Error(`XHR ${xhr.status}`));
-          }
-        };
-        xhr.onerror = () => reject(new Error("XHR network error"));
-        xhr.send();
-      } catch (xhrErr) {
-        /* --- Tier 3: fetch fallback --- */
-        fetch(url)
-          .then(r => { if (!r.ok) throw new Error(`fetch ${r.status}`); return r.text(); })
-          .then(resolve)
-          .catch(reject);
-      }
-    });
-  }
-
-  /* Step 4 (shared): inject <svg><use> into each .logo-mark container */
+  /* The nav logo is the SIMPLE inline 3-triangle SVG already present
+     in each page's HTML. It must NOT be replaced by the full
+     #orp-logo-mark sigil from icons.svg (wings/orbit/glitch layers)
+     — at 34px that renders as a muddy blob and broke the header.
+     This function only tags the existing marks for the SHS bridge
+     and leaves their children untouched. */
   function _injectLogoUses() {
     document.querySelectorAll(".logo-mark").forEach(container => {
-      /* Always clear stale external <use href="assets/icons.svg#...">
-         children that cannot reach the inline-hoisted defs — LOGO-4 FIX */
-      container.innerHTML = "";
-
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("viewBox",  "0 0 100 100");
-      svg.setAttribute("width",    "34");
-      svg.setAttribute("height",   "34");
-      svg.setAttribute("overflow", "visible");
-      svg.setAttribute("aria-hidden", "true");
-      svg.style.cssText        = "display:block;width:100%;height:100%;overflow:visible;";
-      svg.style.willChange     = "transform, opacity";
-      svg.style.backfaceVisibility = "hidden";
-
-      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-      /* Inline fragment reference — resolves in document scope, not external file */
-      use.setAttribute("href", "#orp-logo-mark");
-      svg.appendChild(use);
-      container.appendChild(svg);
-
       container.dataset.shsLive = "true"; /* LOGO-3 SHS bridge hook */
     });
   }
 
-  async function initLogoMark() {
+  /* Keep the inline simplistic logo exactly as authored in the HTML.
+     Only interactivity (hover/click) and the SHS class bridge are
+     wired up — no network load, no DOM replacement. Works on
+     file:// and under strict CSPs by construction. */
+  function initLogoMark() {
     const containers = document.querySelectorAll(".logo-mark");
     if (containers.length === 0) return;
-
-    /* ── Tier 1: Inline host already present ─────────────────
-       Pages that embed <div id="orp-icon-host"> with the full
-       icons.svg content skip all network loading entirely.
-       The symbols (#orp-logo-mark etc.) are already in document
-       scope — just clear containers and inject <use> refs.      */
-    if (document.getElementById("orp-icon-host") ||
-        document.getElementById("orp-logo-mark")) {
-      _injectLogoUses();
-      _logoHoverBind();
-      _logoSHSBridge();
-      return;
-    }
-
-    /* ── Tiers 2 + 3: Load sprite via XHR / fetch ─────────── */
-    let svgText;
-    try {
-      svgText = await _loadSVGText("assets/icons.svg");
-    } catch (err) {
-      console.warn("ORP_LOGO: Failed to load icons.svg —", err.message);
-      return;
-    }
-
-    let svgSprite;
-    try {
-      const parser = new DOMParser();
-      const doc    = parser.parseFromString(svgText, "image/svg+xml");
-      /* DOMParser returns an <parsererror> doc on failure */
-      const parseErr = doc.querySelector("parsererror");
-      if (parseErr) throw new Error("SVG parse error");
-      svgSprite = doc.querySelector("svg");
-      if (!svgSprite) throw new Error("No <svg> root in icons.svg");
-    } catch (err) {
-      console.warn("ORP_LOGO: SVG parse failed —", err.message);
-      return;
-    }
-
-    /* Step 3: Hoist full sprite (root <defs> + all symbols) into <body>
-       so every url(#orp-*) ID is in document scope.
-       Guard prevents double-insertion on PJAX / hot-reload. */
-    if (!document.getElementById("orp-icon-host")) {
-      const host = document.createElement("div");
-      host.id            = "orp-icon-host";
-      host.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;";
-      host.setAttribute("aria-hidden", "true");
-      host.appendChild(svgSprite.cloneNode(true));
-      document.body.insertBefore(host, document.body.firstChild);
-    }
-
     _injectLogoUses();
     _logoHoverBind();
     _logoSHSBridge();
   }
-
 
   /* ── LOGO-2: Hover + click interactivity ────────────────── */
   /* Targets the .logo anchor (parent of .logo-mark).
@@ -731,9 +568,100 @@ document.addEventListener("DOMContentLoaded", () => {
   }()); /* end initTelemetryHUD IIFE */
 
 
-  /* ── Boot: run logo injection ───────────────────────────── */
-  /* initLogoMark is async (fetch). Runs after DOMContentLoaded
-     (we're already inside the DOMContentLoaded handler). */
+  /* ── Boot: wire logo interactivity ───────────────────────── */
+  /* Synchronous now: the logo is inline in the HTML, so there is
+     nothing to fetch. Runs inside the DOMContentLoaded handler. */
   initLogoMark();
+
+  /* ── Global env_ settings hydration (all pages) ────────────
+     settings.html applies env_ values locally via inline JS, but
+     every other page never read them — so glyph opacity, grid
+     intensity, ember count, glow scale, and the three mode classes
+     were silently ignored on all non-settings pages.
+     This block runs on every page via main.js, which is the one
+     script included everywhere. It:
+       1. Reads current values from ORP_SYNC on boot.
+       2. Applies them to the DOM immediately.
+       3. Subscribes to orp-settings-update for live cross-tab sync.
+     ────────────────────────────────────────────────────────── */
+  (function _initEnvSettings() {
+    if (!window.ORP_SYNC) return;
+
+    function _applyEnv(key, value) {
+      var html = document.documentElement;
+      switch (key) {
+        case 'env_glyph_opacity': {
+          var gl = document.querySelector('.glyph-layer');
+          if (gl) gl.style.opacity = value != null ? value : '';
+          break;
+        }
+        case 'env_grid_opacity': {
+          var gr = document.querySelector('.grid-bg');
+          if (gr) gr.style.opacity = value != null ? Math.min(1, parseFloat(value)) : '';
+          break;
+        }
+        case 'env_ember_count': {
+          var count = value != null ? parseInt(value, 10) : 5;
+          for (var i = 1; i <= 5; i++) {
+            var em = document.querySelector('.ember-' + i);
+            if (em) em.style.display = i <= count ? '' : 'none';
+          }
+          break;
+        }
+        case 'env_glow_scale': {
+          /* Apply glow multiplier to all sigil --glow-core/--glow-outer vars.
+             Called once on boot (drift may be 0) and again whenever drift updates. */
+          var scale = value != null ? parseFloat(value) : 1;
+          document.querySelectorAll('.entropia-sigil').forEach(function (el) {
+            var di = parseFloat(el.style.getPropertyValue('--drift-intensity') || '0');
+            el.style.setProperty('--glow-core',  ((4  + di * 18) * scale).toFixed(1) + 'px');
+            el.style.setProperty('--glow-outer', ((8  + di * 32) * scale).toFixed(1) + 'px');
+          });
+          /* Store scale so the sigil drift listener below can reapply it */
+          window._orpGlowScale = scale;
+          break;
+        }
+        case 'env_perf_mode':
+          html.classList.toggle('orp-perf-mode',      !!value);
+          break;
+        case 'env_potato_mode':
+          html.classList.toggle('orp-potato-mode',    !!value);
+          break;
+        case 'ui_reduced_motion':
+          html.classList.toggle('orp-reduced-motion', !!value);
+          break;
+      }
+    }
+
+    /* Boot hydration — apply all current values immediately */
+    var _envKeys = [
+      'env_glyph_opacity', 'env_grid_opacity', 'env_ember_count',
+      'env_glow_scale', 'env_perf_mode', 'env_potato_mode', 'ui_reduced_motion',
+    ];
+    _envKeys.forEach(function (k) {
+      _applyEnv(k, ORP_SYNC.load(k, ORP_SYNC.default(k)));
+    });
+
+    /* Cross-tab / cross-page live sync */
+    window.addEventListener('orp-settings-update', function (e) {
+      if (!e.detail) return;
+      _applyEnv(e.detail.key, e.detail.value);
+    });
+
+    /* Re-apply glow scale whenever drift updates so the multiplier
+       stays correct as --glow-core recalculates. Sigil drift events
+       fire frequently; guard with a rAF to batch re-applies. */
+    var _glowRaf = null;
+    window.addEventListener('orp-settings-update', function (e) {
+      if (!e.detail || e.detail.key !== 'sigil_drift') return;
+      if (_glowRaf) return;
+      _glowRaf = requestAnimationFrame(function () {
+        _glowRaf = null;
+        var scale = window._orpGlowScale || 1;
+        _applyEnv('env_glow_scale', scale);
+      });
+    });
+
+  }()); /* end _initEnvSettings */
 
 });

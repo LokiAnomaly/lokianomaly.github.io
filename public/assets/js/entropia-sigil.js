@@ -165,19 +165,46 @@
 
 /* ──────────────────────────────────────────────────────────
      initEntropiaSigils()
-     Fetches the external Sigil.svg, isolates the filter IDs, 
-     and injects it into all target containers.
-  ─────────────────────────────────────────────────────────── */
+     Injects the sigil into all target containers, isolating
+     filter/gradient IDs per instance.
+
+     Source order:
+       1. The inline <template id="entropiaSigilTemplate"> embedded
+          in every page — works on file:// and under strict CSPs,
+          where fetch() is blocked. This is the primary source.
+       2. fetch('assets/Sigil.svg') — fallback for pages without
+          the template.
+   ─────────────────────────────────────────────────────────── */
   async function initEntropiaSigils() {
     // Target both standard wrappers and your settings page container
     const targets = document.querySelectorAll('.entropia-sigil, .sigil-container');
     if (targets.length === 0) return;
 
+    let rawSVG = null;
+    let source = null;
+    const tpl = document.getElementById('entropiaSigilTemplate');
+    if (tpl && tpl.content && tpl.content.querySelector('svg')) {
+      try {
+        rawSVG = new XMLSerializer().serializeToString(tpl.content.querySelector('svg'));
+        source = 'inline template';
+      } catch (err) {
+        console.warn('[ORP_SIGIL] Template serialization failed, falling back to fetch:', err);
+      }
+    }
+
+    if (!rawSVG) {
+      try {
+        const response = await fetch('assets/Sigil.svg');
+        if (!response.ok) throw new Error('Network response was not ok');
+        rawSVG = await response.text();
+        source = 'assets/Sigil.svg (fetch)';
+      } catch (err) {
+        console.error('[ORP_SIGIL] CRITICAL: No sigil source available (template missing and fetch failed)', err);
+        return;
+      }
+    }
+
     try {
-      // 1. Fetch the raw SVG payload from the assets folder
-      const response = await fetch('assets/Sigil.svg');
-      if (!response.ok) throw new Error('Network response was not ok');
-      const rawSVG = await response.text();
 
       let injected = 0;
 
@@ -226,13 +253,13 @@
         }
       });
 
-      console.log(`[ORP_SIGIL] Fetched and mounted ${injected} sigil(s) via network stream.`);
+      console.log(`[ORP_SIGIL] Mounted ${injected} sigil(s) from ${source}.`);
       
       // Re-bind motion listeners if your module requires it
       if (typeof _invalidateCache === 'function') _invalidateCache();
 
     } catch (err) {
-      console.error("[ORP_SIGIL] CRITICAL: Failed to fetch assets/Sigil.svg", err);
+      console.error("[ORP_SIGIL] CRITICAL: Failed to mount sigil from " + source, err);
     }
   }
 

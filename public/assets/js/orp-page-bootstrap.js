@@ -27,17 +27,23 @@
 (function (global) {
   'use strict';
 
+  var _bootstrapInitialized = false;
+
   var PageBootstrap = {
     /**
      * Core initialization — call once per page.
-     * Safe no-op if any dependency is missing.
+     * Safe no-op if any dependency is missing. Idempotent: the
+     * coordinator inline call and the auto-init at the end of this
+     * file must not double-register listeners.
      */
     init: function () {
+      if (_bootstrapInitialized) return;
       // ── 1. Verify ORP_SYNC is loaded ────────────────────
       if (!global.ORP_SYNC) {
         console.warn('[Bootstrap] ORP_SYNC not found — sync disabled');
         return;
       }
+      _bootstrapInitialized = true;
 
       // ── 2. Initialize SyncEngine for cross-tab state ─────
       if (global.SyncEngine && typeof global.SyncEngine.init === 'function') {

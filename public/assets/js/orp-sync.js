@@ -105,6 +105,8 @@
     env_glow_scale:     1.0,
     // env_perf_mode: suppress non-essential animations (resonance ring, glyphs)
     env_perf_mode:      false,
+   // env_potato_mode: suppress all gpu effects
+    env_potato_mode: false,
 
     /* ── UI Preferences ─────────────────────────────────── */
     // ui_overlay_side: 'left' | 'right' — which side the NESS HUD docks to
@@ -117,6 +119,7 @@
     ui_shs_speed:       300,
     // ui_reduced_motion: user-side motion kill-switch (layers on top of OS pref)
     ui_reduced_motion:  false,
+     
   };
 
   /* ── Prefix helper ───────────────────────────────────────── */
@@ -176,8 +179,27 @@
      * Clears localStorage entries and broadcasts each default.
      */
     resetAll() {
-      Object.entries(DEFAULTS).forEach(([k, v]) => {
+      // Collect every existing orp_* key first (non-DEFAULTS keys such as
+      // coordinator_* / registry_agent_* included) so removal does not
+      // shift the index while iterating.
+      let extras = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf('orp_') === 0 && !Object.prototype.hasOwnProperty.call(DEFAULTS, k.slice(4))) {
+            extras.push(k.slice(4));
+          }
+        }
+      } catch (e) { /* storage unavailable — broadcast still fires */ }
+      extras.forEach(k => {
         try { localStorage.removeItem(_key(k)); } catch (e) {}
+        _broadcast(k, null);
+      });
+      // Write the canonical default back to localStorage (not just
+      // broadcast it), so load(k, <hard-coded fallback>) after a reset
+      // returns the DEFAULTS value instead of the caller's fallback.
+      Object.entries(DEFAULTS).forEach(([k, v]) => {
+        try { localStorage.setItem(_key(k), JSON.stringify(v)); } catch (e) {}
         _broadcast(k, v);
       });
     },
