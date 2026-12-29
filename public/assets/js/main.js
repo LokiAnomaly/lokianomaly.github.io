@@ -123,6 +123,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     hamburgerBtn.addEventListener("click", toggleMenu);
 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && mobileNav.classList.contains("active")) {
+        toggleMenu();
+        hamburgerBtn.focus();
+      }
+    });
+
     mobileNav.querySelectorAll("a").forEach(link => {
       _markActiveLink(link);
       link.addEventListener("click", () => {
@@ -144,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
             mobileNav.classList.remove("active");
             navElement?.classList.remove("menu-open");
             hamburgerBtn.classList.remove("active");
+            hamburgerBtn.setAttribute("aria-expanded", "false");
             document.body.style.overflow = "";
           }
         });

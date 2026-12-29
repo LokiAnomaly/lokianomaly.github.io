@@ -20,8 +20,8 @@
   <meta property="og:url"          content="https://lokianomaly.github.io/" />
   <meta property="og:image"        content="https://lokianomaly.github.io/avatars/avatar.webp" />
   <meta property="og:image:alt"    content="Laurentius Maximus | Loki — The ENTROPIA" />
-  <meta property="og:image:width"  content="1200" />
-  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:width"  content="1000" />
+  <meta property="og:image:height" content="1000" />
   <meta property="og:site_name"    content="LokiAnomaly" />
   <meta property="og:locale"       content="en_US" />
 
@@ -37,7 +37,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="assets/site.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -821,6 +822,41 @@
       opacity: 1;
       transform: none;
     }
+  
+    /* ── App cards (Material style) ─────────────────── */
+    .app-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:16px; align-items:start; }
+    .app-card { display:flex; flex-wrap:wrap; align-items:center; gap:12px 8px; padding:24px; border-radius:16px; background:var(--panel-2);
+      box-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 3px 1px rgba(0,0,0,.2); transition:box-shadow .2s, background-color .2s; }
+    .app-card:hover, .app-card:focus-within { background:var(--panel-bright); box-shadow:0 2px 3px rgba(0,0,0,.4),0 6px 10px 4px rgba(0,0,0,.2); }
+    .app-card h3, .app-card p { width:100%; margin:0; }
+    .app-card h3 { font-size:1.25rem; line-height:1.3; }
+    .app-card p { color:var(--muted); font-size:.95rem; line-height:1.55; }
+    .app-shot { order:1; } .app-shot[open] { flex-basis:100%; }
+    .app-shot summary, .app-link { display:inline-flex; align-items:center; min-height:40px; padding:0 20px; border-radius:20px; font-weight:700; font-size:.9rem; cursor:pointer; }
+    .app-shot summary { list-style:none; background:rgba(255,102,0,.16); color:#ffb88a; }
+    .app-shot summary::-webkit-details-marker { display:none; }
+    .app-shot summary:hover, .app-shot[open] summary { background:rgba(255,102,0,.28); }
+    .app-link { order:2; padding:0 14px; }
+    .app-link:hover { background:rgba(255,102,0,.1); }
+    .app-shot summary:focus-visible, .app-link:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:2px; }
+    .app-shot figure { position:relative; width:100%; aspect-ratio:16/10; margin:12px 0 0; border-radius:12px; overflow:hidden; background:var(--panel);
+      display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); }
+    .app-shot:not([open]) figure { display:none; }
+    .app-shot figure small { display:block; margin-top:6px; font-size:.75rem; overflow-wrap:anywhere; padding:0 12px; }
+    .app-shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--panel); }
+    /* Keep the NESS badge in the page margin until hovered or focused */
+    body #cc-overlay { left:2px; }
+    #cc-overlay #cc-tab:not(:hover):not(:focus-visible):not([aria-expanded="true"]) { padding:6px; gap:0; }
+    #cc-overlay #cc-tab:not(:hover):not(:focus-visible):not([aria-expanded="true"]) :is(#cc-tab-label,#cc-tab-shs) { display:none; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+      .opt { display:block; width:100%; min-width:0; font-size:.9rem; }
+    .opt output { float:right; color:var(--accent-orange); }
+    .opt input[type=range], .opt select { display:block; width:100%; margin-top:6px; accent-color:var(--accent-orange); }
+    .opt select { padding:8px; border-radius:8px; background:var(--panel); color:var(--text); border:1px solid var(--border-strong); }
+    .opt-check { display:flex; gap:10px; align-items:center; min-height:32px; }
+    .opt-check input { width:18px; height:18px; accent-color:var(--accent-orange); }
+    .opt pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.75rem; color:var(--muted); }
+    body #cc-overlay[data-side="right"] { left:auto; right:2px; flex-direction:row-reverse; }
   </style>
 </head>
 
@@ -1190,322 +1226,322 @@
 
   <div id="avatars" class="showcase-grid expandable-matrix">
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/1.webp" alt="Loki the Spiri'vali" onerror="this.parentNode.innerText='[ Image: 1.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/1.webp" alt="Loki the Spiri'vali" onerror="this.parentNode.innerText='[ Image: 1.webp ]'"></div>
       <h3>Loki the Spiri'vali</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Spiri'vali by HIYU.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_3b8ff290-1b65-4b24-8d27-228ae08915b0">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/2.webp" alt="Loki the Stellaura Dragon" onerror="this.parentNode.innerText='[ Image: 2.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/2.webp" alt="Loki the Stellaura Dragon" onerror="this.parentNode.innerText='[ Image: 2.webp ]'"></div>
       <h3>Loki the Stellaura Dragon</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Stellaura Dragon by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_c5f2bf55-43a9-4075-9867-57b90ce60cc6">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/3.webp" alt="Loki the Novabeast" onerror="this.parentNode.innerText='[ Image: 3.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/3.webp" alt="Loki the Novabeast" onerror="this.parentNode.innerText='[ Image: 3.webp ]'"></div>
       <h3>Loki the Novabeast</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Novabeast by Kittomatic</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_11ec1337-67cd-454a-b6a8-2bf92e8d5e59">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/4.webp" alt="Loki the Nardoragon" onerror="this.parentNode.innerText='[ Image: 4.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/4.webp" alt="Loki the Nardoragon" onerror="this.parentNode.innerText='[ Image: 4.webp ]'"></div>
       <h3>Loki the Nardoragon</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Nardoragon by Nardo.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_c290bd4a-424c-461e-9afb-d63c1cd14ceb">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/5.webp" alt="Loki the Moonfang Dragon" onerror="this.parentNode.innerText='[ Image: 5.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/5.webp" alt="Loki the Moonfang Dragon" onerror="this.parentNode.innerText='[ Image: 5.webp ]'"></div>
       <h3>Loki the Moonfang Dragon</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Moonfang Dragon by Creatureshaped.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_d52b5a8b-6bb7-46f1-b384-5b5b82615512">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/6.webp" alt="Loki the Dragon-Avali" onerror="this.parentNode.innerText='[ Image: 6.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/6.webp" alt="Loki the Dragon-Avali" onerror="this.parentNode.innerText='[ Image: 6.webp ]'"></div>
       <h3>Loki the Dragon-Avali</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base by RaiKitamatsu (Jerry'vali) and Puck Sama (Dragon-Avali).</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_71249b63-61b1-433e-9224-7d3a1bb2c71a">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/7.webp" alt="Loki the Apheli'Vali" onerror="this.parentNode.innerText='[ Image: 7.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/7.webp" alt="Loki the Apheli'Vali" onerror="this.parentNode.innerText='[ Image: 7.webp ]'"></div>
       <h3>Loki the Apheli'Vali</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Apheli'Vali by AComfyPillow.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_5a084b17-4cf2-4e81-9e1f-85a0e8b49faa">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/8.webp" alt="Loki the Zephyra" onerror="this.parentNode.innerText='[ Image: 8.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/8.webp" alt="Loki the Zephyra" onerror="this.parentNode.innerText='[ Image: 8.webp ]'"></div>
       <h3>Loki the Zephyra</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Zephyra by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_52c97610-53cc-4d79-b92b-747363b9834a">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/9.webp" alt="Loki the Puppet Dragon" onerror="this.parentNode.innerText='[ Image: 9.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/9.webp" alt="Loki the Puppet Dragon" onerror="this.parentNode.innerText='[ Image: 9.webp ]'"></div>
       <h3>Loki the Puppet Dragon</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Puppet Dragon by Meelo.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_e7a7334b-ae55-4d99-8d91-261ddafb2812">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/10.webp" alt="Loki the Dragon-Avali M" onerror="this.parentNode.innerText='[ Image: 10.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/10.webp" alt="Loki the Dragon-Avali M" onerror="this.parentNode.innerText='[ Image: 10.webp ]'"></div>
       <h3>Loki the Dragon-Avali M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base by RaiKitamatsu (Jerry'vali) and Puck Sama (Dragon-Avali).</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_4dbbf8b5-9e0b-4bee-9e65-7e1adcee9915">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/11.webp" alt="Loki the Dragon-Avali G" onerror="this.parentNode.innerText='[ Image: 11.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/11.webp" alt="Loki the Dragon-Avali G" onerror="this.parentNode.innerText='[ Image: 11.webp ]'"></div>
       <h3>Loki the Dragon-Avali G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base by RaiKitamatsu (Jerry'vali) and Puck Sama (Dragon-Avali).</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_10644687-2564-4d5b-9994-e55f26866a2f">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/12.webp" alt="Loki the Haggita'vali M" onerror="this.parentNode.innerText='[ Image: 12.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/12.webp" alt="Loki the Haggita'vali M" onerror="this.parentNode.innerText='[ Image: 12.webp ]'"></div>
       <h3>Loki the Haggita'vali M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Haggita'vali by Haggets.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_0146fb82-f703-497f-a1a5-44af6d07f862">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/13.webp" alt="Loki the Apheli'Vali G" onerror="this.parentNode.innerText='[ Image: 13.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/13.webp" alt="Loki the Apheli'Vali G" onerror="this.parentNode.innerText='[ Image: 13.webp ]'"></div>
       <h3>Loki the Apheli'Vali G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: Apheli'Vali by AComfyPillow.</p>
       <a class="action-trigger" href="https://lokianomaly.github.io/ORP/avatars/13">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/14.webp" alt="Loki the RazGryphon M" onerror="this.parentNode.innerText='[ Image: 14.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/14.webp" alt="Loki the RazGryphon M" onerror="this.parentNode.innerText='[ Image: 14.webp ]'"></div>
       <h3>Loki the RazGryphon M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: RazGryphon by razra.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_7851ad5e-36c9-4ed3-9ed6-a7fed4e43e62">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/15.webp" alt="Loki the RazGryphon" onerror="this.parentNode.innerText='[ Image: 15.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/15.webp" alt="Loki the RazGryphon" onerror="this.parentNode.innerText='[ Image: 15.webp ]'"></div>
       <h3>Loki the RazGryphon</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: RazGryphon by razra.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_9b6ef0a0-a80d-4b6d-8533-bf0e15a97291">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/16.webp" alt="Loki the Dovabrodian" onerror="this.parentNode.innerText='[ Image: 16.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/16.webp" alt="Loki the Dovabrodian" onerror="this.parentNode.innerText='[ Image: 16.webp ]'"></div>
       <h3>Loki the Dovabrodiani</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Dovabrodian by Neffertity.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_6b89d7a8-a7d1-4f9e-ad9d-b460faa94bb7">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/17.webp" alt="Loki the Delphy Kobo" onerror="this.parentNode.innerText='[ Image: 17.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/17.webp" alt="Loki the Delphy Kobo" onerror="this.parentNode.innerText='[ Image: 17.webp ]'"></div>
       <h3>Loki the Delphy Kobo</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Delphy Kobo by zelfy.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_fce20cbe-ec76-441f-aa7f-9410af9f37ea">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/18.webp" alt="Loki the Moonfang Dragon M" onerror="this.parentNode.innerText='[ Image: 18.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/18.webp" alt="Loki the Moonfang Dragon M" onerror="this.parentNode.innerText='[ Image: 18.webp ]'"></div>
       <h3>Loki the Moonfang Dragon M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Moonfang Dragon by Creatureshaped.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_961723ad-3707-46df-b540-3c2aa3624347">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/19.webp" alt="Loki the Nightbeast Redux" onerror="this.parentNode.innerText='[ Image: 19.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/19.webp" alt="Loki the Nightbeast Redux" onerror="this.parentNode.innerText='[ Image: 19.webp ]'"></div>
       <h3>Loki the Nightbeast Redux</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Nightbeast Redux by SturmWolfThis.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_23d20f99-e00c-4591-a700-9438a43071d1">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/20.webp" alt="Loki the Swaria Redux M" onerror="this.parentNode.innerText='[ Image: 20.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/20.webp" alt="Loki the Swaria Redux M" onerror="this.parentNode.innerText='[ Image: 20.webp ]'"></div>
       <h3>Loki the Swaria Redux M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Swaria Redux by ???</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_17a4621b-8e0a-4197-9f8c-87595da38868">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/21.webp" alt="Loki the Vivi's Kreature" onerror="this.parentNode.innerText='[ Image: 21.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/21.webp" alt="Loki the Vivi's Kreature" onerror="this.parentNode.innerText='[ Image: 21.webp ]'"></div>
       <h3>Loki the Vivi's Kreature</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Vivi's Kreature by Vivi.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_add0bcf4-055e-45f0-bc91-2391f143125e">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/22.webp" alt="Loki the Pepper-Imp" onerror="this.parentNode.innerText='[ Image: 22.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/22.webp" alt="Loki the Pepper-Imp" onerror="this.parentNode.innerText='[ Image: 22.webp ]'"></div>
       <h3>Loki the Pepper-Imp</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Pepper-Imp by Neochroma.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_cb4e8298-8a93-42aa-ac6d-65a42d0c0585">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/23.webp" alt="Loki the Aspil" onerror="this.parentNode.innerText='[ Image: 23.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/23.webp" alt="Loki the Aspil" onerror="this.parentNode.innerText='[ Image: 23.webp ]'"></div>
       <h3>Loki the Aspil</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Aspil by Vivi.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_2ef3157f-4e67-4848-ad97-9c72a3b30457">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/24.webp" alt="Loki the Antigen" onerror="this.parentNode.innerText='[ Image: 24.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/24.webp" alt="Loki the Antigen" onerror="this.parentNode.innerText='[ Image: 24.webp ]'"></div>
       <h3>Loki the Antigen</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Antigen by Neochroma.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_56eb6611-75ab-4ca2-a614-b50c603e4d68">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/25.webp" alt="Loki the RegalFin" onerror="this.parentNode.innerText='[ Image: 25.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/25.webp" alt="Loki the RegalFin" onerror="this.parentNode.innerText='[ Image: 25.webp ]'"></div>
       <h3>Loki the RegalFin</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: RegalFin by Sweetwater.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_98cb3cb3-5308-4cf0-b093-6eadc193a5f2">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/26.webp" alt="Loki the Jerry'vali M" onerror="this.parentNode.innerText='[ Image: 26.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/26.webp" alt="Loki the Jerry'vali M" onerror="this.parentNode.innerText='[ Image: 26.webp ]'"></div>
       <h3>Loki the Jerry'vali M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Jerry'vali by RaiKitamatsu.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_8e8b3523-f260-4ffc-95bd-fdc77363006e">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/27.webp" alt="Loki the Stellaura Dragon M" onerror="this.parentNode.innerText='[ Image: 27.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/27.webp" alt="Loki the Stellaura Dragon M" onerror="this.parentNode.innerText='[ Image: 27.webp ]'"></div>
       <h3>Loki the Stellaura Dragon M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Stellaura Dragon by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_8bb06913-d761-4cd3-862a-06613c577b35">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/28.webp" alt="Loki the Stellaura Dragon G" onerror="this.parentNode.innerText='[ Image: 28.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/28.webp" alt="Loki the Stellaura Dragon G" onerror="this.parentNode.innerText='[ Image: 28.webp ]'"></div>
       <h3>Loki the Stellaura Dragon G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: Stellaura Dragon by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_fec8bae3-de37-467c-b6a2-b810bb0c92ed">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/29.webp" alt="Loki the Stellaura Advanced" onerror="this.parentNode.innerText='[ Image: 29.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/29.webp" alt="Loki the Stellaura Advanced" onerror="this.parentNode.innerText='[ Image: 29.webp ]'"></div>
       <h3>Loki the Stellaura Advanced</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Stellaura Advanced by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_0457d25b-b952-423d-9d1d-1f38d8b1f07e">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/30.webp" alt="Loki the Stellaura Fluffy Wyvern M" onerror="this.parentNode.innerText='[ Image: 30.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/30.webp" alt="Loki the Stellaura Fluffy Wyvern M" onerror="this.parentNode.innerText='[ Image: 30.webp ]'"></div>
       <h3>Loki the Stellaura Fluffy Wyvern M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Stellaura Fluffy Wyvern by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_ccea05e9-c48b-4971-b270-34a7bd1ab068">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/31.webp" alt="Loki the Stellaura Scaly Wyvern M" onerror="this.parentNode.innerText='[ Image: 31.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/31.webp" alt="Loki the Stellaura Scaly Wyvern M" onerror="this.parentNode.innerText='[ Image: 31.webp ]'"></div>
       <h3>Loki the Stellaura Scaly Wyvern M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Stellaura Scaly Wyvern by BurnsyShine.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_2dafd78a-5f09-4ad2-8b2c-2f7959e65c7b">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/32.webp" alt="Loki the Nardoragon M" onerror="this.parentNode.innerText='[ Image: 32.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/32.webp" alt="Loki the Nardoragon M" onerror="this.parentNode.innerText='[ Image: 32.webp ]'"></div>
       <h3>Loki the Nardoragon M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Nardoragon by Nardo.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_872c5c1b-26fb-4008-82d8-f87a1d67c28b">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/33.webp" alt="Loki the Nardoragon G" onerror="this.parentNode.innerText='[ Image: 33.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/33.webp" alt="Loki the Nardoragon G" onerror="this.parentNode.innerText='[ Image: 33.webp ]'"></div>
       <h3>Loki the Nardoragon G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: Nardoragon by Nardo.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_75fd1129-f76a-4bea-bcef-aa3d273807f9">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/34.webp" alt="Loki the Novabeast M" onerror="this.parentNode.innerText='[ Image: 34.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/34.webp" alt="Loki the Novabeast M" onerror="this.parentNode.innerText='[ Image: 34.webp ]'"></div>
       <h3>Loki the Novabeast M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Novabeast by Kittomatic.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_987066e5-53f0-4372-acf3-5c8e81c4a256">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/35.webp" alt="Loki the Jerry'vali" onerror="this.parentNode.innerText='[ Image: 35.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/35.webp" alt="Loki the Jerry'vali" onerror="this.parentNode.innerText='[ Image: 35.webp ]'"></div>
       <h3>Loki the Jerry'vali</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Jerry'vali by RaiKitamatsu.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_90278935-0280-4710-aaec-8ad4b61cb17b">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/36.webp" alt="Loki the Javali Redux M" onerror="this.parentNode.innerText='[ Image: 36.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/36.webp" alt="Loki the Javali Redux M" onerror="this.parentNode.innerText='[ Image: 36.webp ]'"></div>
       <h3>Loki the Javali Redux M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Javali Redux by Javenchi.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_56b06f9e-dbaa-462e-878d-cbd26a2d0f24">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/37.webp" alt="Loki the Spiri'vali G" onerror="this.parentNode.innerText='[ Image: 37.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/37.webp" alt="Loki the Spiri'vali G" onerror="this.parentNode.innerText='[ Image: 37.webp ]'"></div>
       <h3>Loki the Spiri'vali G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: Spiri'vali by HIYU.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_a887f287-7bd2-4efb-bcd4-42300c2878f7">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/38.webp" alt="Loki the SoapDragon G" onerror="this.parentNode.innerText='[ Image: 38.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/38.webp" alt="Loki the SoapDragon G" onerror="this.parentNode.innerText='[ Image: 38.webp ]'"></div>
       <h3>Loki the SoapDragon G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: SoapDragon by ironicsoap.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_2291d842-0ac9-4bec-ba0a-457888e59ef0">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/39.webp" alt="Loki the RoboNovabeast G" onerror="this.parentNode.innerText='[ Image: 39.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/39.webp" alt="Loki the RoboNovabeast G" onerror="this.parentNode.innerText='[ Image: 39.webp ]'"></div>
       <h3>Loki the RoboNovabeast G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: RoboNovabeast by Drakious.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_c45056ca-5fd9-4a49-b8c2-624a7eee43f1">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/40.webp" alt="Loki the Maelstrorca M (C)" onerror="this.parentNode.innerText='[ Image: 40.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/40.webp" alt="Loki the Maelstrorca M (C)" onerror="this.parentNode.innerText='[ Image: 40.webp ]'"></div>
       <h3>Loki the Maelstrorca M (C)</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Maelstrorca by Callista's.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_45b2c14d-788f-4c03-a777-0d2475b724ac">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/41.webp" alt="Loki the Maelstrorca M (J)" onerror="this.parentNode.innerText='[ Image: 41.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/41.webp" alt="Loki the Maelstrorca M (J)" onerror="this.parentNode.innerText='[ Image: 41.webp ]'"></div>
       <h3>Loki the Maelstrorca M (J)</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Maelstrorca by Jinxed.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_1dec3753-169e-43ab-a647-50f6f59cb500">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/42.webp" alt="Loki the Kita'vali M" onerror="this.parentNode.innerText='[ Image: 42.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/42.webp" alt="Loki the Kita'vali M" onerror="this.parentNode.innerText='[ Image: 42.webp ]'"></div>
       <h3>Loki the Kita'vali M</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Kita'vali by RaiKitamatsu.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_7c69537b-2385-4693-be07-94a7a4a8d075">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/43.webp" alt="Loki the Kita'vali" onerror="this.parentNode.innerText='[ Image: 43.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/43.webp" alt="Loki the Kita'vali" onerror="this.parentNode.innerText='[ Image: 43.webp ]'"></div>
       <h3>Loki the Kita'vali</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Kita'vali by RaiKitamatsu.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_1b0cfabc-43f9-4fcf-821e-5d80800bf1b3">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/44.webp" alt="Loki the Kita'vali G" onerror="this.parentNode.innerText='[ Image: 44.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/44.webp" alt="Loki the Kita'vali G" onerror="this.parentNode.innerText='[ Image: 44.webp ]'"></div>
       <h3>Loki the Kita'vali G</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--success);">Green (Good)</span></p>
       <p>Base: Kita'vali by RaiKitamatsu.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_318ce05f-1877-4159-b73c-bc6787bf7456">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/45.webp" alt="Loki the Spiri'vali Holographic" onerror="this.parentNode.innerText='[ Image: 45.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/45.webp" alt="Loki the Spiri'vali Holographic" onerror="this.parentNode.innerText='[ Image: 45.webp ]'"></div>
       <h3>Loki the Spiri'vali Holographic</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--danger);">Red (250MB VRAM limit)</span></p>
       <p>Base: Spiri'vali by HIYU.</p>
       <a class="action-trigger" href="https://vrchat.com/home/avatar/avtr_892237b7-3d50-4d58-ad1b-617e895a3fa7">Registry Data →</a>
     </div>
     <div class="content-card showcase-card">
-      <div class="showcase-visual"><img src="avatars/46.webp" alt="Loki the Spiri'vali Holographic" onerror="this.parentNode.innerText='[ Image: 46.webp ]'"></div>
+      <div class="showcase-visual"><img loading="lazy" decoding="async" src="avatars/46.webp" alt="Loki the Spiri'vali Holographic" onerror="this.parentNode.innerText='[ Image: 46.webp ]'"></div>
       <h3>Loki the Chipori Medium</h3>
       <p style="margin-bottom:8px;"><strong>Status:</strong> <span style="color:var(--warning);">Yellow (Medium)</span></p>
       <p>Base: Chipori by Hobbert.</p>
@@ -1514,7 +1550,7 @@
   </div><!-- /.expandable-matrix -->
 
   <div style="text-align:center; margin-top:40px;">
-    <button id="matrix-toggle-btn" class="status-indicator active" style="cursor:pointer; padding:12px 24px; font-size:0.85rem; letter-spacing:0.12em;">
+    <button id="matrix-toggle-btn" type="button" aria-expanded="false" aria-controls="avatars" class="status-indicator active" style="cursor:pointer; padding:12px 24px; font-size:0.85rem; letter-spacing:0.12em;">
       <span>Initialize Full Cluster Matrix [Show More]</span>
     </button>
   </div>
@@ -1529,62 +1565,139 @@
         <h2 class="section-title">Active <span style="color:var(--accent-orange);">Projects</span></h2>
         <div class="section-description">Low-level utilities, specifications, and code systems built to verify logic structures over speculative overhead.</div>
       </div>
-      <div class="showcase-grid" style="grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));">
-        <div class="content-card showcase-card">
+      <div class="app-grid">
+        <article class="app-card">
           <h3>Operational Recursive Polarity (ORP)</h3>
           <p>A type-safe epistemic governance protocol designed to verify reasoning chains and map state drift in live runtime systems.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://lokianomaly.github.io/ORP/">View Specification Core →</a>
-        </div>   
-        <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of Operational Recursive Polarity (ORP)</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/orp.webp</small></span>
+              <img src="assets/img/apps/orp.webp" alt="Screenshot of Operational Recursive Polarity (ORP)" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://lokianomaly.github.io/ORP/">Read specification</a>
+        </article>
+        <article class="app-card">
           <h3>OpenAE5</h3>
           <p>Just a small app to replace the junky original SoundBlaster AE series card software on Windows.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/OpenAE5" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-         <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of OpenAE5</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/openae5.webp</small></span>
+              <img src="assets/img/apps/openae5.webp" alt="Screenshot of OpenAE5" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/OpenAE5" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>Freetz-NG Fluent Theme</h3>
           <p>Fluent 2 Theme for Freetz-NG.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/Freetz-ng-Fluent-Theme" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-          <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of Freetz-NG Fluent Theme</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/freetz-ng-fluent-theme.webp</small></span>
+              <img src="assets/img/apps/freetz-ng-fluent-theme.webp" alt="Screenshot of Freetz-NG Fluent Theme" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/Freetz-ng-Fluent-Theme" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>Freetz-ng-Addons</h3>
           <p>Additional scripts and addons, tested on FRITZ!Box 7590 and 7560.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/Freetz-ng-Addons" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-          <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of Freetz-ng-Addons</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/freetz-ng-addons.webp</small></span>
+              <img src="assets/img/apps/freetz-ng-addons.webp" alt="Screenshot of Freetz-ng-Addons" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/Freetz-ng-Addons" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>OpenLCR Studio</h3>
           <p>Windows 11 firmware builder, flasher and PC measurement suite for the FNIRSI LCR-P1.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/openlcr-studio" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-          <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of OpenLCR Studio</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/openlcr-studio.webp</small></span>
+              <img src="assets/img/apps/openlcr-studio.webp" alt="Screenshot of OpenLCR Studio" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/openlcr-studio" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>PINE64 Updater (LokiAnomaly Fork)</h3>
           <p>Enhanced firmware updater and flashing utility specifically for the PINECIL V1 soldering iron.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/pine64_updater" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-         <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of PINE64 Updater (LokiAnomaly Fork)</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/pine64-updater.webp</small></span>
+              <img src="assets/img/apps/pine64-updater.webp" alt="Screenshot of PINE64 Updater (LokiAnomaly Fork)" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/pine64_updater" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>DMM Studio</h3>
-          <p>DMM Studio — A modern Windows 10/11 desktop application that brings the classic DMM.EXE multimeter interface into a lightweight, native environment. A complete rewrite featuring streamlined device connectivity, measurement monitoring, and a modernized user interface.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/DMM-Studio" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-         <div class="content-card showcase-card">
+          <p>A Windows 10/11 rewrite of the classic DMM.EXE multimeter app, with simpler device connection and live measurement monitoring.</p>
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of DMM Studio</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/dmm-studio.webp</small></span>
+              <img src="assets/img/apps/dmm-studio.webp" alt="Screenshot of DMM Studio" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/DMM-Studio" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>OpenUSB Studio</h3>
           <p>Windows USB diagnostics and observability with topology mapping, device inspection, event monitoring and storage testing.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/OpenUSBStudio" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-         <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of OpenUSB Studio</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/openusb-studio.webp</small></span>
+              <img src="assets/img/apps/openusb-studio.webp" alt="Screenshot of OpenUSB Studio" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/OpenUSBStudio" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>VRC Debugger</h3>
           <p>VRChat OSC telemetry and movement diagnostics with live graphs, G-force estimation and CSV recording.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/VRCDebugger" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-         <div class="content-card showcase-card">
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of VRC Debugger</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/vrc-debugger.webp</small></span>
+              <img src="assets/img/apps/vrc-debugger.webp" alt="Screenshot of VRC Debugger" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/VRCDebugger" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>VRC BoopCounter</h3>
-          <p>VRC BoopCounter — A lightweight Windows 11 application that tracks avatar boops in VRChat through OSC, featuring daily statistics, historical charts, customizable chatbox messages, combo detection, special number alerts, and VR headset notifications.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/VRC-BoopCounter" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
-       <div class="content-card showcase-card">
+          <p>Counts VRChat avatar boops over OSC on Windows 11, with daily stats, history charts, chatbox messages and VR notifications.</p>
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of VRC BoopCounter</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/vrc-boopcounter.webp</small></span>
+              <img src="assets/img/apps/vrc-boopcounter.webp" alt="Screenshot of VRC BoopCounter" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/VRC-BoopCounter" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
+        <article class="app-card">
           <h3>VRCRouter</h3>
-          <p>VRCRouter — A Windows 11-style OSC routing application for VRChat PCVR that receives OSC data from VRChat and distributes it to multiple applications simultaneously. Combines routing configuration, application lifecycle management, preset configurations, SteamVR integration, and lightweight automatic startup into a single application.</p>
-          <a class="action-trigger" style="margin-top:16px;" href="https://github.com/LokiAnomaly/VRCRouter" target="_blank" rel="noopener noreferrer">Initialize Source Repository →</a>
-        </div>
+          <p>Routes VRChat OSC data to several apps at once on Windows 11, with presets, app launching and SteamVR integration.</p>
+          <details class="app-shot">
+            <summary>Screenshot<span class="sr-only"> of VRCRouter</span></summary>
+            <figure>
+              <span>Picture coming soon<small>assets/img/apps/vrcrouter.webp</small></span>
+              <img src="assets/img/apps/vrcrouter.webp" alt="Screenshot of VRCRouter" loading="lazy" onerror="this.remove()">
+            </figure>
+          </details>
+          <a class="app-link" href="https://github.com/LokiAnomaly/VRCRouter" target="_blank" rel="noopener noreferrer">View source</a>
+        </article>
       </div>
     </div>
   </section>
@@ -1744,6 +1857,27 @@
         </div>
       </div>
 
+    </div>
+  
+    <div class="container app-grid" id="extra-settings" style="margin-top:32px;">
+        <div class="app-card">
+          <h3>Background</h3>
+          <label class="opt">Glyph opacity <output></output><input type="range" data-key="env_glyph_opacity" min="0" max="0.3" step="0.01"></label>
+          <label class="opt">Grid intensity <output></output><input type="range" data-key="env_grid_opacity" min="0" max="3" step="0.1"></label>
+          <label class="opt">Sigil glow <output></output><input type="range" data-key="env_glow_scale" min="0.1" max="4" step="0.1"></label>
+          <label class="opt">Embers <output></output><input type="range" data-key="env_ember_count" min="0" max="5" step="1"></label>
+        </div>
+        <div class="app-card">
+          <h3>Motion and performance</h3>
+          <label class="opt opt-check"><input type="checkbox" data-key="ui_reduced_motion"> Reduce motion</label>
+          <label class="opt opt-check"><input type="checkbox" data-key="env_perf_mode"> Reduce ambient animations</label>
+          <label class="opt opt-check"><input type="checkbox" data-key="env_potato_mode"> Potato mode (turn off all GPU effects)</label>
+        </div>
+        <div class="app-card">
+          <h3>NESS badge and saved values</h3>
+          <label class="opt">Dock side<select data-key="ui_overlay_side"><option value="left">Left</option><option value="right">Right</option></select></label>
+          <details class="opt"><summary>Saved settings</summary><pre id="state-inspector"></pre></details>
+        </div>
     </div>
   </section>
 
@@ -2163,6 +2297,7 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/runtime-overlay.js"></script>
   <script src="assets/js/entropia-sigil.js"></script>
+  <script src="assets/js/site-settings.js"></script>
   <!-- ── Page-specific JS (terminal init + expandable matrix — not in main.js) -->
   <script>
     /* Runtime Monitor Screen Construction */
@@ -2194,6 +2329,7 @@
 
         toggleBtn.addEventListener("click", () => {
           expanded = !expanded;
+          toggleBtn.setAttribute("aria-expanded", String(expanded));
 
           if (expanded) {
             matrixContainer.classList.add("is-expanded");
