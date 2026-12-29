@@ -629,6 +629,7 @@
     .cfg-shs-btn[data-shs="ORANGE"].active { border-color: rgba(255,102,0,0.5);  background: rgba(255,102,0,0.1);  color: var(--accent-orange); }
     .cfg-shs-btn[data-shs="RED"].active    { border-color: rgba(221,17,17,0.5);  background: rgba(221,17,17,0.1);  color: var(--danger); }
     .cfg-shs-btn[data-shs="BLACK"].active  { border-color: rgba(74,79,88,0.5);   background: rgba(74,79,88,0.15);  color: #4a4f58; }
+    .cfg-shs-btn[data-side].active { border-color: rgba(255,102,0,0.5); background: rgba(255,102,0,0.1); color: var(--accent-orange); }
     .cfg-shs-note {
       font-family: var(--font-mono);
       font-size: 0.65rem;
@@ -825,19 +826,18 @@
   
     /* ── App cards (Material style) ─────────────────── */
     .app-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:16px; align-items:start; }
-    .app-card { display:flex; flex-wrap:wrap; align-items:center; gap:12px 8px; padding:24px; border-radius:16px; background:var(--panel-2);
-      box-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 3px 1px rgba(0,0,0,.2); transition:box-shadow .2s, background-color .2s; }
-    .app-card:hover, .app-card:focus-within { background:var(--panel-bright); box-shadow:0 2px 3px rgba(0,0,0,.4),0 6px 10px 4px rgba(0,0,0,.2); }
+    .app-card { display:flex; flex-wrap:wrap; align-items:center; gap:12px 8px; padding:20px 22px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--panel-2);
+      transition:border-color var(--transition), transform var(--transition), background-color var(--transition); }
+    .app-card:hover, .app-card:focus-within { border-color:rgba(221,17,17,0.28); background:var(--panel-bright); transform:translateY(-3px); }
     .app-card h3, .app-card p { width:100%; margin:0; }
-    .app-card h3 { font-size:1.25rem; line-height:1.3; }
+    .app-card h3 { font-family:Oxanium,sans-serif; font-size:.95rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; line-height:1.4; color:var(--accent-orange); }
     .app-card p { color:var(--muted); font-size:.95rem; line-height:1.55; }
     .app-shot { order:1; } .app-shot[open] { flex-basis:100%; }
-    .app-shot summary, .app-link { display:inline-flex; align-items:center; min-height:40px; padding:0 20px; border-radius:20px; font-weight:700; font-size:.9rem; cursor:pointer; }
-    .app-shot summary { list-style:none; background:rgba(255,102,0,.16); color:#ffb88a; }
+    .app-shot summary, .app-link { display:inline-flex; align-items:center; min-height:40px; padding:0 16px; border-radius:var(--radius-xs); border:1px solid var(--border-strong); color:var(--heading); font-family:ui-monospace,monospace; font-size:.85rem; cursor:pointer; }
+    .app-shot summary { list-style:none; }
     .app-shot summary::-webkit-details-marker { display:none; }
-    .app-shot summary:hover, .app-shot[open] summary { background:rgba(255,102,0,.28); }
-    .app-link { order:2; padding:0 14px; }
-    .app-link:hover { background:rgba(255,102,0,.1); }
+    .app-shot summary:hover, .app-shot[open] summary, .app-link:hover { color:var(--accent-orange-bright); border-color:rgba(221,17,17,0.4); }
+    .app-link { order:2; }
     .app-shot summary:focus-visible, .app-link:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:2px; }
     .app-shot figure { position:relative; width:100%; aspect-ratio:16/10; margin:12px 0 0; border-radius:12px; overflow:hidden; background:var(--panel);
       display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); }
@@ -849,13 +849,6 @@
     #cc-overlay #cc-tab:not(:hover):not(:focus-visible):not([aria-expanded="true"]) { padding:6px; gap:0; }
     #cc-overlay #cc-tab:not(:hover):not(:focus-visible):not([aria-expanded="true"]) :is(#cc-tab-label,#cc-tab-shs) { display:none; }
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-      .opt { display:block; width:100%; min-width:0; font-size:.9rem; }
-    .opt output { float:right; color:var(--accent-orange); }
-    .opt input[type=range], .opt select { display:block; width:100%; margin-top:6px; accent-color:var(--accent-orange); }
-    .opt select { padding:8px; border-radius:8px; background:var(--panel); color:var(--text); border:1px solid var(--border-strong); }
-    .opt-check { display:flex; gap:10px; align-items:center; min-height:32px; }
-    .opt-check input { width:18px; height:18px; accent-color:var(--accent-orange); }
-    .opt pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.75rem; color:var(--muted); }
     body #cc-overlay[data-side="right"] { left:auto; right:2px; flex-direction:row-reverse; }
   </style>
 </head>
@@ -1750,6 +1743,14 @@
               <span class="cfg-drift-bar-label" id="cfg-drift-state-label">MID</span>
             </div>
           </div>
+          <div class="cfg-slider-wrap">
+            <div class="cfg-slider-header">
+              <span class="cfg-slider-label">Sigil glow</span>
+              <span class="cfg-slider-value" data-out="env_glow_scale"></span>
+            </div>
+            <input type="range" class="cfg-range" data-key="env_glow_scale" min="0.1" max="4" step="0.1" aria-label="Sigil glow" />
+            <div class="cfg-range-track" data-track="env_glow_scale" style="transform-origin:left"></div>
+          </div>
           <div class="cfg-feedback" id="cfg-drift-feedback">// DRIFT SAVED TO PERSISTENCE LAYER</div>
         </div>
 
@@ -1818,6 +1819,14 @@
           </div>
 
           <div style="margin-top:20px;">
+            <div class="cfg-slider-label" style="margin-bottom:10px;">HUD dock side</div>
+            <div class="cfg-shs-grid" style="grid-template-columns:1fr 1fr;" role="group" aria-label="HUD dock side">
+              <button type="button" class="cfg-shs-btn" data-side="left">LEFT</button>
+              <button type="button" class="cfg-shs-btn" data-side="right">RIGHT</button>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
             <button class="cfg-btn" id="cfg-entropy-reset-btn">[ RESET SESSION ENTROPY ]</button>
             <div class="cfg-feedback" id="cfg-entropy-feedback">// SESSION ENTROPY CLEARED</div>
           </div>
@@ -1842,6 +1851,85 @@
 
       </div>
 
+      <div style="margin-bottom:16px;">
+        <div class="section-eyebrow">Module 4 // Visual Environment</div>
+      </div>
+
+      <div class="cfg-grid">
+        <div class="cfg-card">
+          <div class="cfg-card-title">BACKGROUND LAYERS</div>
+          <div class="cfg-card-subtitle">Glyphs, grid and ember particles.</div>
+          <div class="cfg-slider-wrap">
+            <div class="cfg-slider-header">
+              <span class="cfg-slider-label">Glyph opacity</span>
+              <span class="cfg-slider-value" data-out="env_glyph_opacity"></span>
+            </div>
+            <input type="range" class="cfg-range" data-key="env_glyph_opacity" min="0" max="0.3" step="0.01" aria-label="Glyph opacity" />
+            <div class="cfg-range-track" data-track="env_glyph_opacity" style="transform-origin:left"></div>
+          </div>
+          <div class="cfg-slider-wrap">
+            <div class="cfg-slider-header">
+              <span class="cfg-slider-label">Grid intensity</span>
+              <span class="cfg-slider-value" data-out="env_grid_opacity"></span>
+            </div>
+            <input type="range" class="cfg-range" data-key="env_grid_opacity" min="0" max="3" step="0.1" aria-label="Grid intensity" />
+            <div class="cfg-range-track" data-track="env_grid_opacity" style="transform-origin:left"></div>
+          </div>
+          <div class="cfg-slider-wrap">
+            <div class="cfg-slider-header">
+              <span class="cfg-slider-label">Ember count</span>
+              <span class="cfg-slider-value" data-out="env_ember_count"></span>
+            </div>
+            <input type="range" class="cfg-range" data-key="env_ember_count" min="0" max="5" step="1" aria-label="Ember count" />
+            <div class="cfg-range-track" data-track="env_ember_count" style="transform-origin:left"></div>
+          </div>
+        </div>
+        <div class="cfg-card">
+          <div class="cfg-card-title">MOTION AND PERFORMANCE</div>
+          <div class="cfg-card-subtitle">Cut animation and GPU load.</div>
+          <div class="cfg-toggle-row">
+            <div>
+              <div class="cfg-toggle-name">Reduce motion</div>
+              <div class="cfg-toggle-desc">Stops ORP animations</div>
+            </div>
+            <label class="cfg-toggle" aria-label="Reduce motion">
+              <input type="checkbox" data-key="ui_reduced_motion" />
+              <div class="cfg-toggle-track"></div>
+            </label>
+          </div>
+          <div class="cfg-toggle-row">
+            <div>
+              <div class="cfg-toggle-name">Reduce ambient animations</div>
+              <div class="cfg-toggle-desc">Stops non-essential effects</div>
+            </div>
+            <label class="cfg-toggle" aria-label="Reduce ambient animations">
+              <input type="checkbox" data-key="env_perf_mode" />
+              <div class="cfg-toggle-track"></div>
+            </label>
+          </div>
+          <div class="cfg-toggle-row">
+            <div>
+              <div class="cfg-toggle-name">Potato mode</div>
+              <div class="cfg-toggle-desc">Turns off all GPU effects</div>
+            </div>
+            <label class="cfg-toggle" aria-label="Potato mode">
+              <input type="checkbox" data-key="env_potato_mode" />
+              <div class="cfg-toggle-track"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div class="section-eyebrow">Module 5 // Persistence State</div>
+      </div>
+
+        <div class="cfg-card" style="max-width:680px;margin-bottom:32px;">
+          <div class="cfg-card-title">CURRENT STATE SNAPSHOT</div>
+          <div class="cfg-card-subtitle">All orp_* values saved in this browser.</div>
+          <div class="cfg-inspector" id="state-inspector" style="white-space:pre-wrap;overflow-wrap:anywhere;"></div>
+        </div>
+
       <!-- ── Reset Zone ─────────────────────────────────── -->
       <div class="cfg-grid">
         <div class="cfg-danger">
@@ -1859,26 +1947,6 @@
 
     </div>
   
-    <div class="container app-grid" id="extra-settings" style="margin-top:32px;">
-        <div class="app-card">
-          <h3>Background</h3>
-          <label class="opt">Glyph opacity <output></output><input type="range" data-key="env_glyph_opacity" min="0" max="0.3" step="0.01"></label>
-          <label class="opt">Grid intensity <output></output><input type="range" data-key="env_grid_opacity" min="0" max="3" step="0.1"></label>
-          <label class="opt">Sigil glow <output></output><input type="range" data-key="env_glow_scale" min="0.1" max="4" step="0.1"></label>
-          <label class="opt">Embers <output></output><input type="range" data-key="env_ember_count" min="0" max="5" step="1"></label>
-        </div>
-        <div class="app-card">
-          <h3>Motion and performance</h3>
-          <label class="opt opt-check"><input type="checkbox" data-key="ui_reduced_motion"> Reduce motion</label>
-          <label class="opt opt-check"><input type="checkbox" data-key="env_perf_mode"> Reduce ambient animations</label>
-          <label class="opt opt-check"><input type="checkbox" data-key="env_potato_mode"> Potato mode (turn off all GPU effects)</label>
-        </div>
-        <div class="app-card">
-          <h3>NESS badge and saved values</h3>
-          <label class="opt">Dock side<select data-key="ui_overlay_side"><option value="left">Left</option><option value="right">Right</option></select></label>
-          <details class="opt"><summary>Saved settings</summary><pre id="state-inspector"></pre></details>
-        </div>
-    </div>
   </section>
 
   <!-- ── Footer ───────────────────────────────────────── -->
