@@ -850,6 +850,11 @@
     #cc-overlay #cc-tab:not(:hover):not(:focus-visible):not([aria-expanded="true"]) :is(#cc-tab-label,#cc-tab-shs) { display:none; }
     .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     body #cc-overlay[data-side="right"] { left:auto; right:2px; flex-direction:row-reverse; }
+      /* One track per slider: the filled part is painted on the input itself */
+    .cfg-range-track { display:none; }
+    input[type="range"].cfg-range { display:block; margin:8px 0 12px; cursor:pointer;
+      background:linear-gradient(90deg,var(--primary),var(--accent-orange)) 0 0 / calc(10px + var(--p,0) * (100% - 20px)) 100% no-repeat, rgba(255,255,255,.1); }
+    input[type="range"].cfg-range:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:6px; }
   </style>
 </head>
 
