@@ -165,11 +165,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const avatarContainer = document.getElementById("avatar-container");
 
   if (authorImg && avatarContainer) {
-    authorImg.addEventListener("error", () => {
+    let retried = false;
+    const onLoad = () => avatarContainer.classList.remove("img-error");
+    const onError = () => {
       avatarContainer.classList.add("img-error");
-    });
-    if (authorImg.naturalWidth === 0) {
-      avatarContainer.classList.add("img-error");
+      // One retry, for a dropped connection or a temporary server error
+      if (retried) return;
+      retried = true;
+      setTimeout(() => { authorImg.src = "avatars/avatar.webp?retry=1"; }, 1500);
+    };
+    authorImg.addEventListener("load", onLoad);
+    authorImg.addEventListener("error", onError);
+    // naturalWidth is also 0 while still downloading, so check `complete` first
+    if (authorImg.complete) {
+      if (authorImg.naturalWidth === 0) onError();
+      else onLoad();
     }
   }
 
@@ -673,3 +683,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }()); /* end _initEnvSettings */
 
 });
+
+/* ── Screenshot viewer ─────────────────────────────── */
+(() => {
+  const links = document.querySelectorAll(".app-shot a");
+  if (!links.length || typeof HTMLDialogElement !== "function") return; // links still open the image
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "shot-viewer";
+  dialog.innerHTML = '<button type="button">Close</button><img alt="">';
+  document.body.appendChild(dialog);
+  const view = dialog.querySelector("img");
+
+  links.forEach(link => link.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // keep "open in new tab"
+    e.preventDefault();
+    const thumb = link.querySelector("img");
+    view.src = link.href;
+    view.alt = thumb.alt;
+    dialog.setAttribute("aria-label", thumb.alt);
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+  }));
+
+  // Close button, click on the image or backdrop; Esc is built into <dialog>
+  dialog.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => { document.body.style.overflow = ""; });
+})();

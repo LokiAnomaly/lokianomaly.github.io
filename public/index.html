@@ -844,6 +844,14 @@
     .app-shot:not([open]) figure { display:none; }
     .app-shot figure small { display:block; margin-top:6px; font-size:.75rem; overflow-wrap:anywhere; padding:0 12px; }
     .app-shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:var(--panel); }
+    .app-shot figure a { position:absolute; inset:0; cursor:zoom-in; }
+    .app-shot figure a:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:-4px; }
+    .app-shot figure a:focus-visible img { opacity:.85; }
+    .shot-viewer { width:100vw; height:100vh; height:100dvh; max-width:100vw; max-height:100dvh; margin:0; padding:56px 12px 12px; border:0; background:rgba(5,6,8,.95); cursor:zoom-out; }
+    .shot-viewer[open] { display:flex; align-items:center; justify-content:center; }
+    .shot-viewer::backdrop { background:rgba(5,6,8,.9); }
+    .shot-viewer img { max-width:100%; max-height:100%; object-fit:contain; }
+    .shot-viewer button { position:absolute; top:10px; right:12px; min-height:40px; padding:0 16px; border-radius:var(--radius-xs); border:1px solid var(--border-strong); background:var(--panel-2); color:var(--heading); cursor:pointer; }
     /* Keep the NESS badge in the page margin until hovered or focused */
     body #cc-overlay { left:2px; }
     #cc-overlay #cc-tab:not(:hover):not(:focus-visible):not([aria-expanded="true"]) { padding:6px; gap:0; }
@@ -1571,7 +1579,7 @@
             <summary>Screenshot<span class="sr-only"> of Operational Recursive Polarity (ORP)</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/orp.webp</small></span>
-              <img src="assets/img/apps/orp.webp" alt="Screenshot of Operational Recursive Polarity (ORP)" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/orp.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of Operational Recursive Polarity (ORP)"><img src="assets/img/apps/orp.webp" alt="Screenshot of Operational Recursive Polarity (ORP)" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://lokianomaly.github.io/ORP/">Read specification</a>
@@ -1583,7 +1591,7 @@
             <summary>Screenshot<span class="sr-only"> of OpenAE5</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/openae5.webp</small></span>
-              <img src="assets/img/apps/openae5.webp" alt="Screenshot of OpenAE5" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/openae5.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of OpenAE5"><img src="assets/img/apps/openae5.webp" alt="Screenshot of OpenAE5" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/OpenAE5" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1595,7 +1603,7 @@
             <summary>Screenshot<span class="sr-only"> of Freetz-NG Fluent Theme</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/freetz-ng-fluent-theme.webp</small></span>
-              <img src="assets/img/apps/freetz-ng-fluent-theme.webp" alt="Screenshot of Freetz-NG Fluent Theme" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/freetz-ng-fluent-theme.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of Freetz-NG Fluent Theme"><img src="assets/img/apps/freetz-ng-fluent-theme.webp" alt="Screenshot of Freetz-NG Fluent Theme" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/Freetz-ng-Fluent-Theme" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1607,7 +1615,7 @@
             <summary>Screenshot<span class="sr-only"> of Freetz-ng-Addons</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/freetz-ng-addons.webp</small></span>
-              <img src="assets/img/apps/freetz-ng-addons.webp" alt="Screenshot of Freetz-ng-Addons" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/freetz-ng-addons.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of Freetz-ng-Addons"><img src="assets/img/apps/freetz-ng-addons.webp" alt="Screenshot of Freetz-ng-Addons" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/Freetz-ng-Addons" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1619,7 +1627,7 @@
             <summary>Screenshot<span class="sr-only"> of OpenLCR Studio</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/openlcr-studio.webp</small></span>
-              <img src="assets/img/apps/openlcr-studio.webp" alt="Screenshot of OpenLCR Studio" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/openlcr-studio.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of OpenLCR Studio"><img src="assets/img/apps/openlcr-studio.webp" alt="Screenshot of OpenLCR Studio" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/openlcr-studio" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1631,7 +1639,7 @@
             <summary>Screenshot<span class="sr-only"> of PINE64 Updater (LokiAnomaly Fork)</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/pine64-updater.webp</small></span>
-              <img src="assets/img/apps/pine64-updater.webp" alt="Screenshot of PINE64 Updater (LokiAnomaly Fork)" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/pine64-updater.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of PINE64 Updater (LokiAnomaly Fork)"><img src="assets/img/apps/pine64-updater.webp" alt="Screenshot of PINE64 Updater (LokiAnomaly Fork)" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/pine64_updater" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1643,7 +1651,7 @@
             <summary>Screenshot<span class="sr-only"> of DMM Studio</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/dmm-studio.webp</small></span>
-              <img src="assets/img/apps/dmm-studio.webp" alt="Screenshot of DMM Studio" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/dmm-studio.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of DMM Studio"><img src="assets/img/apps/dmm-studio.webp" alt="Screenshot of DMM Studio" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/DMM-Studio" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1655,7 +1663,7 @@
             <summary>Screenshot<span class="sr-only"> of OpenUSB Studio</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/openusb-studio.webp</small></span>
-              <img src="assets/img/apps/openusb-studio.webp" alt="Screenshot of OpenUSB Studio" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/openusb-studio.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of OpenUSB Studio"><img src="assets/img/apps/openusb-studio.webp" alt="Screenshot of OpenUSB Studio" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/OpenUSBStudio" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1667,7 +1675,7 @@
             <summary>Screenshot<span class="sr-only"> of VRC Debugger</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/vrc-debugger.webp</small></span>
-              <img src="assets/img/apps/vrc-debugger.webp" alt="Screenshot of VRC Debugger" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/vrc-debugger.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of VRC Debugger"><img src="assets/img/apps/vrc-debugger.webp" alt="Screenshot of VRC Debugger" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/VRCDebugger" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1679,7 +1687,7 @@
             <summary>Screenshot<span class="sr-only"> of VRC BoopCounter</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/vrc-boopcounter.webp</small></span>
-              <img src="assets/img/apps/vrc-boopcounter.webp" alt="Screenshot of VRC BoopCounter" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/vrc-boopcounter.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of VRC BoopCounter"><img src="assets/img/apps/vrc-boopcounter.webp" alt="Screenshot of VRC BoopCounter" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/VRC-BoopCounter" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1691,7 +1699,7 @@
             <summary>Screenshot<span class="sr-only"> of VRCRouter</span></summary>
             <figure>
               <span>Picture coming soon<small>assets/img/apps/vrcrouter.webp</small></span>
-              <img src="assets/img/apps/vrcrouter.webp" alt="Screenshot of VRCRouter" loading="lazy" onerror="this.remove()">
+              <a href="assets/img/apps/vrcrouter.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of VRCRouter"><img src="assets/img/apps/vrcrouter.webp" alt="Screenshot of VRCRouter" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/VRCRouter" target="_blank" rel="noopener noreferrer">View source</a>
@@ -1702,8 +1710,8 @@
           <details class="app-shot">
             <summary>Screenshot<span class="sr-only"> of Takeout Studio</span></summary>
             <figure>
-              <span>Picture coming soon<small>assets/img/apps/takeout-studio-native.webp/small></span>
-              <img src="assets/img/apps/takeout-studio-native.webp" alt="Screenshot of Takeout Studio" loading="lazy" onerror="this.remove()">
+              <span>Picture coming soon<small>assets/img/apps/takeout-studio-native.webp</small></span>
+              <a href="assets/img/apps/takeout-studio-native.webp" target="_blank" rel="noopener" aria-label="View full-size screenshot of Takeout Studio"><img src="assets/img/apps/takeout-studio-native.webp" alt="Screenshot of Takeout Studio" loading="lazy" onerror="this.parentNode.remove()"></a>
             </figure>
           </details>
           <a class="app-link" href="https://github.com/LokiAnomaly/takeout-studio" target="_blank" rel="noopener noreferrer">View source</a>
